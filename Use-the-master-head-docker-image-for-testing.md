@@ -1,0 +1,23 @@
+### Use the master-head docker image for testing
+> :warning: The master-head version can only be used for testing. Please use the latest release version in production.
+
+```bash
+docker run -itd --name terraform-provider-harvester-master-head rancher/terraform-provider-harvester:master-head bash
+docker exec -it terraform-provider-harvester-master-head bash
+```
+
+copy and paste this code into your Terraform configuration. Then, run `terraform init` to initialize it.
+```hcl
+terraform {
+  required_providers {
+    harvester = {
+      source = "harvester/harvester"
+      version = "0.0.0"
+    }
+  }
+}
+
+provider "harvester" {
+  # Configuration options
+}
+```
