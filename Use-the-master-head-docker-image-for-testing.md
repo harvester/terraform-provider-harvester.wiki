@@ -2,7 +2,7 @@
 > :warning: The master-head version can only be used for testing. Please use the latest release version in production.
 
 ```bash
-docker run -itd --name terraform-provider-harvester-master-head rancher/terraform-provider-harvester:master-head bash
+docker run -itd --name terraform-provider-harvester-master-head rancher/terraform-provider-harvester:master-head-amd64 bash
 docker exec -it terraform-provider-harvester-master-head bash
 ```
 
