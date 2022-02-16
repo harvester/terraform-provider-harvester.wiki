@@ -12,7 +12,7 @@ terraform {
   required_providers {
     harvester = {
       source = "harvester/harvester"
-      version = "0.0.0"
+      version = "0.0.0-master"
     }
   }
 }
