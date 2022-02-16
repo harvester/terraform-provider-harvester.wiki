@@ -31,7 +31,7 @@ The default location for locally-installed providers is one of the following, de
 
 Place the provider into the plugins directory, for example:
 ```bash
-version=0.0.0
+version=0.0.0-master
 arch=linux_amd64
 terraform_harvester_provider_bin=./bin/terraform-provider-harvester
 terraform_harvester_providers_dir="${HOME}/.terraform.d/plugins/registry.terraform.io/harvester/harvester"
@@ -46,7 +46,7 @@ terraform {
   required_providers {
     harvester = {
       source = "harvester/harvester"
-      version = "0.0.0"
+      version = "0.0.0-master"
     }
   }
 }
