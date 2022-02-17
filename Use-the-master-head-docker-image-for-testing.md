@@ -3,6 +3,7 @@
 
 ```bash
 docker pull rancher/terraform-provider-harvester:master-head-amd64
+docker rm -f terraform-provider-harvester-master-head
 docker run -itd --name terraform-provider-harvester-master-head rancher/terraform-provider-harvester:master-head-amd64 bash
 docker exec -it terraform-provider-harvester-master-head bash
 ```
