@@ -9,7 +9,7 @@ docker cp ~/.kube/config terraform-provider-harvester-master-head:/tmp/kubeconfi
 docker exec -it terraform-provider-harvester-master-head bash
 ```
 
-copy and paste this code into your Terraform configuration. Then, run `terraform init` to initialize it.
+In the container `terraform-provider-harvester-master-head`, copy and paste this code into your Terraform configuration. Then, run `terraform init` to initialize it.
 ```hcl
 terraform {
   required_providers {
