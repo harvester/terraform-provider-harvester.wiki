@@ -7,6 +7,7 @@ CGO_ENABLED=0 go build -mod=vendor -o bin/terraform-provider-harvester .
 TAG=dev make package
 
 # create tf container
+unset REPO
 docker rm -f tf
 docker run -itd --name tf rancher/terraform-provider-harvester:dev bash
 
