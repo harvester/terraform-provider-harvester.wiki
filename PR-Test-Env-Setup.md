@@ -1,10 +1,6 @@
 ```bash
-
-# build binary
-CGO_ENABLED=0 go build -mod=vendor -o bin/terraform-provider-harvester .
-
 # build dev image
-REPO="" TAG=dev make package
+REPO="" TAG=dev make
 
 # create tf container
 docker rm -f tf
