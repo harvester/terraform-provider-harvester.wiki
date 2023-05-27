@@ -20,24 +20,19 @@ make
 ```
 
 #### 2. Install the provider
-The expected location for the Harvester provider for that target platform within one of the local search directories would be like the following:
-```bash
-<location for locally-installed providers>/registry.terraform.io/harvester/harvester/<version>/<arch>/terraform-provider-harvester_v<version>
-```
-
 The default location for locally-installed providers is one of the following, depending on which operating system you are running Terraform under:
 * Windows: %APPDATA%\terraform.d\plugins
 * All other systems: ~/.terraform.d/plugins
 
 Place the provider into the plugins directory, for example:
 ```bash
-version=0.0.0-master
-arch=linux_amd64
-terraform_harvester_provider_bin=./bin/terraform-provider-harvester
-terraform_harvester_providers_dir="${HOME}/.terraform.d/plugins/registry.terraform.io/harvester/harvester"
-terraform_harvester_provider_dir="${terraform_harvester_providers_dir}/${version}/${arch}/"
-mkdir -p "${terraform_harvester_provider_dir}"
-cp ${terraform_harvester_provider_bin} "${terraform_harvester_provider_dir}/terraform-provider-harvester_v${version}"
+PROVIDER="harvester"
+VERSION="0.0.0-dev"
+OS_PLATFORM=$(uname -sp | tr '[:upper:] ' '[:lower:]_' | sed 's/x86_64/amd64/' | sed 's/i386/amd64/' | sed 's/arm/arm64/')
+PROVIDERS_DIR=$HOME/.terraform.d/plugins/terraform.local/local/${PROVIDER}
+PROVIDER_DIR=${PROVIDERS_DIR}/${VERSION}/${OS_PLATFORM}
+mkdir -p ${PROVIDER_DIR}
+cp bin/terraform-provider-${PROVIDER} ${PROVIDER_DIR}/terraform-provider-${PROVIDER}_v${VERSION}
 ```
 
 After placing it into your plugins directory, copy and paste this code into your Terraform configuration. Then, run `terraform init` to initialize it.
@@ -45,8 +40,8 @@ After placing it into your plugins directory, copy and paste this code into your
 terraform {
   required_providers {
     harvester = {
-      source = "harvester/harvester"
-      version = "0.0.0-master"
+      source = "terraform.local/local/harvester"
+      version = "0.0.0-dev"
     }
   }
 }
@@ -55,10 +50,3 @@ provider "harvester" {
   # Configuration options
 }
 ```
-
-If you want to switch back to the Harvester provider from registry.terraform.io after testing, you need to delete the local build manually via:
-```bash
-terraform_harvester_providers_dir="${HOME}/.terraform.d/plugins/registry.terraform.io/harvester/harvester"
-rm -r ${terraform_harvester_providers_dir}
-```
-Otherwise, you will get an error: "Failed to query available provider packages".
