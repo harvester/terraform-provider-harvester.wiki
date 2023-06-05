@@ -1,5 +1,5 @@
 ```bash
-# build dev image
+# build a dev image and exec to the container
 ./setup-test-env.sh ~/.kube/config
 
 # terraform init (in the tf container)
